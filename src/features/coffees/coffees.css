@@ -9,8 +9,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 72px;
-  padding: 14px 16px;
+  padding: 12px;
   color: var(--text);
   text-decoration: none;
 }
@@ -38,8 +37,10 @@
 }
 .coffee-setting-main {
   color: var(--text);
-  font-size: 1.35rem;
+  font-size: 1.75rem;
   font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }
 .coffee-form {
   display: grid;
@@ -69,11 +70,18 @@
 }
 .coffee-thumb {
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: 72px;
+  height: 72px;
   border-radius: 10px;
   background: var(--primary-soft);
   object-fit: cover;
+}
+.coffee-initial {
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  font-size: 1.75rem;
+  font-weight: 700;
 }
 .coffee-photo {
   display: block;

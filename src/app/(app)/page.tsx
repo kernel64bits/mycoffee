@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { Card, Icon, LinkButton, Page } from "@/components/ui";
 import { PhotoImage } from "@/features/coffees/PhotoImage";
 import { listCoffees } from "@/features/coffees/queries";
@@ -9,7 +10,7 @@ export default async function HomePage() {
   const coffees = await listCoffees();
   return (
     <>
-      <TopBar action={<SignOut />} />
+      <TopBar />
       <main>
         <Page width="narrow">
           <h1>Coffees</h1>
@@ -19,6 +20,7 @@ export default async function HomePage() {
           </LinkButton>
           {coffees.length === 0 ? (
             <Card className="empty-state">
+              <Logo size={72} />
               <p>No coffees yet.</p>
             </Card>
           ) : (
@@ -34,7 +36,9 @@ export default async function HomePage() {
                         className="coffee-thumb"
                       />
                     ) : (
-                      <span className="coffee-thumb" aria-hidden="true" />
+                      <span className="coffee-thumb coffee-initial" aria-hidden="true">
+                        {Array.from(coffee.brand)[0].toUpperCase()}
+                      </span>
                     )}
                     <span className="coffee-info">
                       <span className="coffee-meta">{coffee.brand}</span>
@@ -45,7 +49,10 @@ export default async function HomePage() {
                       {coffee.bestClicks === null ? (
                         "not dialed in"
                       ) : (
-                        <span className="coffee-setting-main">{coffee.bestClicks} clicks</span>
+                        <>
+                          {/* The space keeps "106 clicks" one phrase for screen readers. */}
+                          <span className="coffee-setting-main">{coffee.bestClicks}</span> <span>clicks</span>
+                        </>
                       )}
                     </span>
                   </Link>
@@ -53,6 +60,7 @@ export default async function HomePage() {
               ))}
             </ul>
           )}
+          <SignOut />
         </Page>
       </main>
     </>
