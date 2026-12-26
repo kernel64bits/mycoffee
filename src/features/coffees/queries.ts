@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { getPool } from "@/server/db/client";
+import { isUuid } from "@/server/db/ids";
 import type { PhotoChange } from "./photo";
 import type { CoffeeValues } from "./validation";
 
@@ -7,16 +7,25 @@ import type { CoffeeValues } from "./validation";
 export type Coffee = CoffeeValues & { id: string; photoVersion: string | null };
 
 // Never selects the picture bytes: only the date of the photo.
-const SELECT = `SELECT c.id, c.brand, c.name, c.country, c.notes,
-    floor(extract(epoch FROM p.updated_at) * 1000)::text AS "photoVersion"
-  FROM coffee c LEFT JOIN coffee_photo p ON p.coffee_id = c.id`;
+const COLUMNS = `c.id, c.brand, c.name, c.country, c.notes,
+    floor(extract(epoch FROM p.updated_at) * 1000)::text AS "photoVersion"`;
+const FROM = "FROM coffee c LEFT JOIN coffee_photo p ON p.coffee_id = c.id";
+const SELECT = `SELECT ${COLUMNS} ${FROM}`;
 
-// Ids come from the URL: anything that is not a uuid would make Postgres throw.
-export const isCoffeeId = (id: string) => z.guid().safeParse(id).success;
+export const isCoffeeId = isUuid;
 
-// Newest first. "Most recently used" (SPEC.md section 2) needs shots.
+// The clicks of the best shot of each basket, or null.
+export type CoffeeListItem = Coffee & { bestDouble: number | null; bestSingle: number | null };
+
+// Most recently used first: by latest shot, or by creation for a coffee without shots.
 export async function listCoffees() {
-  const result = await getPool().query<Coffee>(`${SELECT} ORDER BY c.created_at DESC, c.id`);
+  const result = await getPool().query<CoffeeListItem>(
+    `SELECT ${COLUMNS}, d.clicks AS "bestDouble", s.clicks AS "bestSingle"
+     ${FROM}
+     LEFT JOIN shot d ON d.coffee_id = c.id AND d.basket = 'double' AND d.is_best
+     LEFT JOIN shot s ON s.coffee_id = c.id AND s.basket = 'single' AND s.is_best
+     ORDER BY coalesce((SELECT max(created_at) FROM shot WHERE coffee_id = c.id), c.created_at) DESC, c.id`,
+  );
   return result.rows;
 }
 

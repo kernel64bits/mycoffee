@@ -2,7 +2,7 @@
 
 A single-user espresso dial-in tracker. Next.js, plain `pg`, PostgreSQL, Better Auth (email and password, no public sign-up). Runs locally in Docker; Vercel and Neon later. See [SPEC.md](SPEC.md).
 
-Status: sign-in and coffees (list, add, edit, delete). No photos or shots yet.
+Status: sign-in, coffees with photos, and shots with the best setting. No hint or timer yet.
 
 ## Run locally
 

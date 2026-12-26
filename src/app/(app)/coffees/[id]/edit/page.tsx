@@ -18,7 +18,7 @@ export default async function EditCoffeePage({ params }: { params: Promise<{ id:
           <CoffeeForm coffee={coffee} />
           <form action={deleteCoffee} className="page-stack">
             <input type="hidden" name="id" value={coffee.id} />
-            <DeleteButton label="Delete coffee" message={`Delete ${coffee.name}? This cannot be undone.`} />
+            <DeleteButton label="Delete coffee" message={`Delete ${coffee.name}? Its photo and shots are deleted too. This cannot be undone.`} />
           </form>
         </Page>
       </main>

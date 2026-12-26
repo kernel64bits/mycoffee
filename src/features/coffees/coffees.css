@@ -31,8 +31,15 @@
 }
 .coffee-setting {
   flex: none;
+  display: grid;
+  justify-items: end;
   color: var(--muted);
   font-size: var(--text-small);
+}
+.coffee-setting-main {
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 750;
 }
 .coffee-form {
   display: grid;

@@ -41,7 +41,11 @@ export default async function HomePage() {
                       <span className="coffee-name">{coffee.name}</span>
                       {coffee.country ? <span className="coffee-meta">{coffee.country}</span> : null}
                     </span>
-                    <span className="coffee-setting">not dialed in</span>
+                    <span className="coffee-setting">
+                      {coffee.bestDouble === null ? null : <span className="coffee-setting-main">{coffee.bestDouble} clicks</span>}
+                      {coffee.bestSingle === null ? null : <span>single {coffee.bestSingle}</span>}
+                      {coffee.bestDouble === null && coffee.bestSingle === null ? "not dialed in" : null}
+                    </span>
                   </Link>
                 </li>
               ))}
