@@ -203,3 +203,16 @@
   white-space: nowrap;
   border: 0;
 }
+textarea.field-control {
+  resize: vertical;
+  line-height: 1.5;
+}
+.delete-confirm p {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.delete-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

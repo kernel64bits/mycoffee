@@ -1,0 +1,62 @@
+.coffee-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coffee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 72px;
+  padding: 14px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.coffee-row > span:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.coffee-name {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.coffee-meta {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.coffee-setting {
+  flex: none;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.coffee-form {
+  display: grid;
+  gap: 16px;
+}
+.coffee-title {
+  overflow-wrap: anywhere;
+}
+.coffee-title h1 {
+  margin-bottom: 0;
+}
+.coffee-title p {
+  margin: 0;
+}
+.coffee-notes {
+  padding: 16px;
+}
+.coffee-notes h2 {
+  margin-bottom: 4px;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.coffee-notes p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

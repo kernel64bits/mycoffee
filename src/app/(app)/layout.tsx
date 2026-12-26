@@ -1,3 +1,4 @@
+import "@/features/coffees/coffees.css";
 import "@/features/shell/shell.css";
 import { requireSession } from "@/server/auth/session";
 

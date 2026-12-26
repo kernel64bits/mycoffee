@@ -15,9 +15,9 @@ afterAll(async () => { await pool.end(); });
 
 const names = async (sql: string) => (await pool.query(sql)).rows.map((r) => Object.values(r)[0]);
 
-it("creates the auth tables and records each migration once", async () => {
+it("creates the tables and records each migration once", async () => {
   expect(await names("SELECT table_name FROM information_schema.tables WHERE table_schema='public' ORDER BY 1")).toEqual([
-    "account", "schema_migrations", "session", "user", "verification",
+    "account", "coffee", "schema_migrations", "session", "user", "verification",
   ]);
-  expect(await names("SELECT name FROM schema_migrations ORDER BY 1")).toEqual(["001_baseline.sql"]);
+  expect(await names("SELECT name FROM schema_migrations ORDER BY 1")).toEqual(["001_baseline.sql", "002_coffee.sql"]);
 });
