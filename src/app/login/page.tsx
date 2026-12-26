@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Logo } from "@/components/Logo";
 import { Card } from "@/components/ui";
 import { LoginForm } from "@/features/auth/LoginForm";
 import "@/features/auth/auth.css";
@@ -14,6 +15,7 @@ export default async function LoginPage() {
   return (
     <main className="auth-page">
       <Card className="auth-card">
+        <Logo size={72} label="Coffee" />
         <h1>Sign in</h1>
         <LoginForm />
       </Card>
