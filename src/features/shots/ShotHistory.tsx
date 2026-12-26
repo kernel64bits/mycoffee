@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, Icon } from "@/components/ui";
 import { markBest } from "./actions";
-import { formatDay, shotDetails } from "./format";
+import { formatDay, shotDetails, TASTE_LABEL } from "./format";
 import { nextStep } from "./hint";
 import type { Shot } from "./queries";
 import { SwipeRow } from "./SwipeRow";
@@ -13,17 +13,26 @@ export function BestSetting({ shots }: { shots: Shot[] }) {
   const best = shots.find((shot) => shot.isBest);
   const next = nextStep(shots);
   return (
-    <Card className="best-card" role="group" aria-label="Best setting">
+    <Card className={`best-card${best ? " best-card--filled" : ""}`} role="group" aria-label="Best setting">
       <h2>Best setting</h2>
       {best ? (
         <>
-          <p className="best-clicks">{best.clicks} clicks</p>
-          <p className="coffee-meta">{shotDetails(best)}</p>
+          <p className="best-clicks">
+            {/* The space keeps "106 clicks" one phrase for screen readers. */}
+            <span className="best-number">{best.clicks}</span> <span>clicks</span>
+          </p>
+          <p className="best-details">{shotDetails(best)}</p>
         </>
       ) : (
-        <p className="coffee-meta">No best shot yet.</p>
+        <p className="best-details">No best shot yet.</p>
       )}
-      {next === null ? null : <p className="best-next">{next}</p>}
+      {next === null ? null : (
+        <p className="best-next">
+          {/* Lower clicks = finer: the arrow follows the number. */}
+          {next.direction ? <Icon name={next.direction === "finer" ? "down" : "up"} /> : null}
+          <span>{next.text}</span>
+        </p>
+      )}
     </Card>
   );
 }
@@ -43,8 +52,12 @@ export function ShotHistory({ shots }: { shots: Shot[] }) {
         {shots.map((shot) => (
           <SwipeRow key={shot.id} shotId={shot.id} className={shot.inconclusive ? "shot--inconclusive" : ""}>
             <Link href={`/coffees/${shot.coffeeId}/shots/${shot.id}`} className="shot-link" draggable={false}>
-              <span className="shot-clicks">{shot.clicks} clicks</span>
-              <span>{shotDetails(shot)}</span>
+              <span className="shot-head">
+                <span className="shot-clicks">{shot.clicks} clicks</span>
+                {shot.taste ? <span className={`taste-chip taste-chip--${shot.taste}`}>{TASTE_LABEL[shot.taste]}</span> : null}
+              </span>
+              {/* The taste is in the chip. */}
+              <span>{shotDetails({ ...shot, taste: null })}</span>
               <span className="coffee-meta">
                 {formatDay(shot.createdAt)}
                 {shot.inconclusive ? " · Inconclusive" : ""}

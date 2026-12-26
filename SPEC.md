@@ -31,14 +31,14 @@ Single user, iPhone first, about 15 coffees and at most 10 shots each.
 | Try next (clicks) | no | What I want to test next time |
 | Date | automatic | |
 
-- History on the coffee page, newest first. Inconclusive shots are greyed out.
+- History on the coffee page, newest first. Each shot shows its taste as a colored label with the word. Inconclusive shots are greyed out.
 - Shots can be edited and deleted.
 
 ### Best setting
 
 - I pick it: one shot per coffee can be marked **best** with one tap. Marking another moves the mark.
 - An inconclusive shot cannot be best.
-- The coffee page shows the best setting, and what to test next (the latest shot's "try next" if set, else the hint). The hint is hidden when the latest shot is the best one.
+- The coffee page shows the best setting, and what to test next (the latest shot's "try next" if set, else the hint). The hint is hidden when the latest shot is the best one. An arrow next to it points down for finer (fewer clicks) and up for coarser; there is none when there is no direction. For a number of clicks, the direction is relative to the latest shot ("try next") or the latest conclusive shot (bracket).
 
 ### Hint for the next shot
 

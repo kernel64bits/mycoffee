@@ -15,6 +15,16 @@
   --logo-background: #7a4a2b;
   --logo-cream: #fffdfb;
   --logo-accent: #f2b872;
+  --best-background: var(--primary);
+  --on-best: var(--on-primary);
+  --on-best-muted: #f2e7dc;
+  --on-best-line: #ffffff40;
+  --taste-sour: #6e5300;
+  --taste-sour-soft: #f8eab5;
+  --taste-balanced: #2c6337;
+  --taste-balanced-soft: #dfeedc;
+  --taste-bitter: #76355f;
+  --taste-bitter-soft: #f3e0ec;
   --danger: #a8322a;
   --danger-soft: #fcedea;
   --danger-soft-hover: #f8ded9;

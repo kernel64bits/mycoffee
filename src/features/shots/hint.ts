@@ -32,8 +32,14 @@ function bracket(shots: Timed[]) {
   return pair;
 }
 
+// Which way to turn the grinder. Null when there is none.
+export type Direction = "finer" | "coarser" | null;
+export type Hint = { text: string; direction: Direction };
+
+const towards = (clicks: number, from: number): Direction => (clicks < from ? "finer" : clicks > from ? "coarser" : null);
+
 // What to do next, from the shots of one coffee, newest first. Null without a conclusive shot.
-export function hint(shots: HintShot[]): string | null {
+export function hint(shots: HintShot[]): Hint | null {
   const timed = shots.filter(isTimed);
   const last = timed[0];
   if (!last) return null;
@@ -42,23 +48,28 @@ export function hint(shots: HintShot[]): string | null {
     const pair = bracket(timed);
     if (pair) {
       // Adjacent clicks: the rounded midpoint would be a value already known to be out of range.
-      return pair.fast - pair.slow === 1
-        ? `${pair.slow} is too slow and ${pair.fast} too fast, with no click between: check dose and puck prep`
-        : `Try ${Math.round((pair.slow + pair.fast) / 2)}`;
+      if (pair.fast - pair.slow === 1) {
+        const text = `${pair.slow} is too slow and ${pair.fast} too fast, with no click between: check dose and puck prep`;
+        return { text, direction: null };
+      }
+      const middle = Math.round((pair.slow + pair.fast) / 2);
+      return { text: `Try ${middle}`, direction: towards(middle, last.clicks) };
     }
   }
 
-  if (tooFast(last)) return "Grind finer (fewer clicks)";
-  if (tooSlow(last)) return "Grind coarser (more clicks)";
-  if (last.taste === "sour") return "Try slightly finer";
-  if (last.taste === "bitter") return "Try slightly coarser";
-  return "Good: mark it as best if you like it";
+  if (tooFast(last)) return { text: "Grind finer (fewer clicks)", direction: "finer" };
+  if (tooSlow(last)) return { text: "Grind coarser (more clicks)", direction: "coarser" };
+  if (last.taste === "sour") return { text: "Try slightly finer", direction: "finer" };
+  if (last.taste === "bitter") return { text: "Try slightly coarser", direction: "coarser" };
+  return { text: "Good: mark it as best if you like it", direction: null };
 }
 
 // The line shown for a coffee: what the latest shot said to try, else the hint unless that shot is the best.
-export function nextStep(shots: HintShot[]): string | null {
+export function nextStep(shots: HintShot[]): Hint | null {
   const latest = shots[0];
   if (!latest) return null;
-  if (latest.nextClicks !== null) return `Try next: ${latest.nextClicks} clicks`;
+  if (latest.nextClicks !== null) {
+    return { text: `Try next: ${latest.nextClicks} clicks`, direction: towards(latest.nextClicks, latest.clicks) };
+  }
   return latest.isBest ? null : hint(shots);
 }

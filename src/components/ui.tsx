@@ -52,7 +52,7 @@ export function Page({
 }) {
   return <div className={`page page--${width} ${className}`.trim()} {...props} />;
 }
-export type IconName = "back" | "check" | "plus" | "minus" | "trash";
+export type IconName = "back" | "check" | "plus" | "minus" | "trash" | "up" | "down";
 
 export function Icon({
   name,
@@ -65,6 +65,8 @@ export function Icon({
     check: <path d="m5 12 4 4L19 6" />,
     plus: <path d="M12 5v14M5 12h14" />,
     minus: <path d="M5 12h14" />,
+    up: <path d="M12 19V5m-6 6 6-6 6 6" />,
+    down: <path d="M12 5v14m-6-6 6 6 6-6" />,
     trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />,
   };
   return (

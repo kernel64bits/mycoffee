@@ -44,7 +44,8 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   const rows = page.getByRole("listitem");
   await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText("106 clicks");
-  await expect(rows.last()).toContainText("18.5 s · Sour · 18 g in");
+  await expect(rows.last()).toContainText("18.5 s · 18 g in");
+  await expect(rows.last().getByText("Sour", { exact: true })).toBeVisible();
 
   // The mark moves from one shot to the other.
   const best = (row: number) => rows.nth(row).getByRole("button", { name: "Best" });
