@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { hint, nextStep, TARGET_MAX_S, TARGET_MIN_S } from "../../src/features/shots/hint";
-import { elapsedSeconds } from "../../src/features/shots/timer";
 import type { Taste } from "../../src/features/shots/validation";
 
 const shot = (clicks: number, duration: number | null, extra: { taste?: Taste; inconclusive?: boolean; isBest?: boolean; nextClicks?: number } = {}) => ({
@@ -82,12 +81,5 @@ describe("nextStep", () => {
   });
   it("says nothing without shots", () => {
     expect(nextStep([])).toBeNull();
-  });
-});
-
-describe("elapsedSeconds", () => {
-  it("is the difference of the timestamps, with one decimal", () => {
-    expect(elapsedSeconds(1000, 28_440)).toBe("27.4");
-    expect(elapsedSeconds(1000, 1000)).toBe("0.0");
   });
 });

@@ -20,7 +20,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await page.getByRole("link", { name: "New shot" }).click();
   const clicks = page.getByLabel("Grinder clicks", { exact: true });
   await expect(clicks).toHaveValue("108");
-  await expect(page.getByLabel("Dose in (g)")).toHaveValue("19");
+  await expect(page.getByLabel("Dose in (g)")).toHaveValue("18");
   await page.getByText("Single", { exact: true }).click();
   await expect(page.getByLabel("Dose in (g)")).toHaveValue("9");
   await page.getByText("Double", { exact: true }).click();
@@ -39,15 +39,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await page.getByRole("link", { name: "New shot" }).click();
   await expect(clicks).toHaveValue("107");
   await page.getByRole("button", { name: "Grinder clicks: one less" }).click();
-  // The timer follows the clock, even when ticks are missed (locked screen).
-  await page.clock.install();
-  const time = page.getByLabel("Time (s)");
-  await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByRole("button", { name: "Save shot" })).toBeDisabled();
-  await page.clock.fastForward(27_000);
-  await page.getByRole("button", { name: "Stop" }).click();
-  await expect(time).toHaveValue(/^2[789]\.\d$/);
-  await time.fill("27");
+  await page.getByLabel("Time (s)").fill("27");
   await page.getByRole("button", { name: "Save shot" }).click();
   const setting = page.getByRole("group", { name: "Double setting" });
   await expect(setting).toContainText("Good: mark it as best if you like it");
@@ -55,7 +47,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   const rows = page.getByRole("listitem");
   await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText("106 clicks");
-  await expect(rows.last()).toContainText("18.5 s · Sour · 19 g in");
+  await expect(rows.last()).toContainText("18.5 s · Sour · 18 g in");
 
   // The mark moves from one shot to the other.
   const best = (row: number) => rows.nth(row).getByRole("button", { name: "Best" });

@@ -108,30 +108,6 @@
 .field-control.shot-time {
   min-height: 60px;
 }
-/* Used standing at the machine: the button takes most of the row. */
-.timer {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 8px;
-}
-.timer .shot-time {
-  font-variant-numeric: tabular-nums;
-}
-.timer-button {
-  min-height: 80px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: 1.4rem;
-  font-weight: 700;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.timer-button--running {
-  background: var(--danger);
-}
 .shot-more summary {
   padding: 13px 14px;
   border: 1px solid var(--border);

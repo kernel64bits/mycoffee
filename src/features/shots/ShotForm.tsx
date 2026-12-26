@@ -7,7 +7,6 @@ import { BASKET_LABEL, TASTE_LABEL } from "./format";
 import type { Prefill } from "./prefill";
 import type { Shot } from "./queries";
 import { Stepper } from "./Stepper";
-import { useTimer } from "./timer";
 import { BASKETS, MAX_COMMENT, TASTES, type ShotValues } from "./validation";
 import "./shots.css";
 
@@ -32,8 +31,6 @@ export function ShotForm({ coffeeId, shot, defaults }: { coffeeId: string; shot?
   const clicks = values.clicks ?? defaults?.[values.basket].clicks ?? "";
   const dose = values.dose ?? defaults?.[values.basket].dose ?? "";
   const errors = state?.errors ?? {};
-  const timer = useTimer((duration) => set({ duration }));
-  const running = timer.elapsed !== null;
   // The optional fields are folded away on a new shot, so that Save fits on a phone screen.
   const [moreOpen, setMoreOpen] = useState(Boolean(shot));
   const moreError = Boolean(errors.dose || errors.yield || errors.nextClicks || errors.comment);
@@ -90,31 +87,7 @@ export function ShotForm({ coffeeId, shot, defaults }: { coffeeId: string; shot?
 
       <Stepper id="clicks" label="Grinder clicks" value={clicks} onChange={(value) => set({ clicks: value })} error={errors.clicks} />
 
-      {shot ? (
-        decimal("duration", "Time (s)", values.duration, "shot-time")
-      ) : (
-        <div className="field">
-          <label htmlFor="duration">Time (s)</label>
-          <div className="timer">
-            <input
-              id="duration"
-              name="duration"
-              className="field-control shot-time"
-              inputMode="decimal"
-              autoComplete="off"
-              value={timer.elapsed ?? values.duration}
-              readOnly={running}
-              onChange={(event) => set({ duration: event.target.value })}
-              aria-invalid={Boolean(errors.duration)}
-              aria-describedby={errors.duration ? "duration-error" : undefined}
-            />
-            <button type="button" className={`timer-button${running ? " timer-button--running" : ""}`} onClick={timer.toggle}>
-              {running ? "Stop" : "Start"}
-            </button>
-          </div>
-          {error("duration")}
-        </div>
-      )}
+      {decimal("duration", "Time (s)", values.duration, "shot-time")}
 
       <fieldset className="segmented">
         <legend className="sr-only">Taste</legend>
@@ -176,7 +149,7 @@ export function ShotForm({ coffeeId, shot, defaults }: { coffeeId: string; shot?
             Not saved: check the fields above.
           </p>
         ) : null}
-        <Button type="submit" className="button--large" disabled={pending || running}>
+        <Button type="submit" className="button--large" disabled={pending}>
           {pending ? "Saving…" : "Save shot"}
         </Button>
       </div>

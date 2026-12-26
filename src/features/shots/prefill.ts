@@ -1,7 +1,7 @@
 import type { Basket } from "./validation";
 
 export const START_CLICKS = 108;
-export const DEFAULT_DOSE: Record<Basket, number> = { double: 19, single: 9 };
+export const DEFAULT_DOSE: Record<Basket, number> = { double: 18, single: 9 };
 
 type Previous = { basket: Basket; clicks: number; nextClicks: number | null; dose: number | null };
 

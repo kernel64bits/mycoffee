@@ -14,7 +14,7 @@ Single user, iPhone first, about 15 coffees and at most 10 shots each.
 
 - Fields: brand, name (both required), country, notes, photo of the bag (optional).
 - List (home page): thumbnail, brand, name, country and the **best setting** of the double in large text ("108 clicks"), the single's in small text if there is one, or "not dialed in". A search box is not needed at this size.
-- Sorted by most recently used.
+- Sorted by the date of the last shot, most recent first. A coffee without shots sorts by the date it was added.
 - Create, edit, delete. Deleting a coffee deletes its photo and shots, after a confirmation.
 
 ### Shots
@@ -23,11 +23,11 @@ Single user, iPhone first, about 15 coffees and at most 10 shots each.
 |---|---|---|
 | Basket | yes | `double` (default) or `single` |
 | Grinder clicks | yes | Integer, +/- stepper. Prefilled from "try next", else the previous shot, else 108. 100 clicks = one rotation, lower = finer, espresso is usually 100 to 115 (no hard limit) |
-| Extraction time (s) | yes, unless inconclusive | Typed, or filled by the built-in timer. Accepts `,` and `.` |
+| Extraction time (s) | yes, unless inconclusive | Typed. Accepts `,` and `.` |
 | Taste | no | `sour`, `balanced`, `bitter` |
 | Inconclusive | no | Channeling or other failed shot |
 | Comment | no | Free text, e.g. "channeling" |
-| Dose in (g) | no | Prefilled: 19 for a double, 9 for a single, else the previous shot of that basket |
+| Dose in (g) | no | Prefilled: 18 for a double, 9 for a single, else the previous shot of that basket |
 | Yield out (g) | no | Weighed espresso |
 | Try next (clicks) | no | What I want to test next time |
 | Date | automatic | |
@@ -59,10 +59,6 @@ If the two clicks of the bracket are adjacent, there is nothing between them to 
 
 Time wins over taste when the time is out of range. Except for the bracket, the hint gives a direction, not a number of clicks.
 
-### Timer
-
-Start / Stop button on the new shot form; Stop fills the time field, which stays editable. Elapsed time is computed from the start timestamp, so it stays right if the screen locks.
-
 ### Not in v1
 
 Multiple grinders or machines, finished-bag archive, roast date, ratings, charts, statistics, sharing, offline mode, several photos per coffee, automatic recognition of the bag.
@@ -78,7 +74,7 @@ A time comparison between shots only means something if the dose is about the sa
 | `/coffees/new` | Coffee form |
 | `/coffees/[id]` | Photo, details, **best setting or hint** at the top, "New shot", history |
 | `/coffees/[id]/edit` | Coffee form, delete |
-| `/coffees/[id]/shots/new` | Shot form with timer |
+| `/coffees/[id]/shots/new` | Shot form |
 | `/coffees/[id]/shots/[shotId]` | Edit or delete a shot |
 | `/api/coffees/[id]/photo` | Photo bytes (`?size=thumb`), session required |
 | `/api/auth/*` | Better Auth (copied) |
@@ -98,7 +94,7 @@ flowchart LR
 ```
 src/app/              routes
 src/features/coffees/ queries, actions, validation, form, photo resize
-src/features/shots/   queries, actions, validation, form, timer, hint
+src/features/shots/   queries, actions, validation, form, hint
 src/features/auth/    copied
 src/server/           auth, db, env (copied)
 src/components/       ui kit (copied, trimmed)
@@ -170,7 +166,7 @@ Copy files into this new repository (no shared package: two small personal apps 
 |---|---|
 | Copy, rename only | `src/server/{db,auth,config}`, `src/features/auth`, `src/app/api/auth`, `src/app/login`, `db/migrations/001_baseline.sql`, `scripts/{migrate,create-user,reset,e2e-reset,test-database}.ts`, `scripts/{admin,e2e}.sh`, `Dockerfile`, `compose.yaml`, `dev/`, `vercel.json`, `next.config.ts`, tsconfig, eslint, vitest, playwright configs, `.gitignore`, `.dockerignore`, `.nvmrc`, `.env.example`, `package.json` |
 | Copy and trim | `components/ui.tsx` and `ui.css`, `globals.css` (new accent color), `manifest.ts`, `scripts/make-icons.ts`, `AGENTS.md`, `docs/deployment.md`, the generic tests (auth, config, identifier, headers, reset, login e2e) |
-| Reuse as a pattern | `SwipeRow` (swipe to delete a shot), `Stopwatch` (ticking), config delete button, exercise form and validation |
+| Reuse as a pattern | `SwipeRow` (swipe to delete a shot), config delete button, exercise form and validation |
 | Leave behind | sessions, templates, exercises, history, stats, `AppShell` / `NavLinks`, design-system pages, migrations 002 to 006, `recharts`, `@dnd-kit/*` |
 
 ### Do not copy, and rename before first run
@@ -196,7 +192,7 @@ Each step ends with `docker compose run --rm tools npm run verify` passing and o
 | 2 | **Coffees**: migration, list, create, edit, delete | A coffee survives a restart; required fields are checked |
 | 3 | **Photos**: resize, upload, serve, replace, remove | Works from the iPhone camera and library; photo URL fails when signed out |
 | 4 | **Shots**: add, history, edit, delete, mark best | Best setting appears on the list; only one best per coffee and basket |
-| 5 | **Dial-in help**: hint and timer | Unit tests cover the bracket, every row of the hint table and the 20 s / 30 s limits |
+| 5 | **Dial-in help**: hint | Unit tests cover the bracket, every row of the hint table and the 20 s / 30 s limits |
 | 6 | **Ship**: icons, PWA manifest, Vercel and Neon, account creation | Added to the iPhone home screen and used for a real shot |
 
 Tests, kept lean:
