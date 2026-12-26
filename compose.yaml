@@ -1,0 +1,138 @@
+name: coffee
+x-app: &app
+  build:
+    context: .
+    target: development
+  environment: &app-env
+    DATABASE_URL: postgresql://coffee:coffee@postgres:5432/coffee
+    NEXT_TELEMETRY_DISABLED: "1"
+    # Skip npm's end-of-run "new version available" notice; the image's npm is pinned on purpose.
+    NPM_CONFIG_UPDATE_NOTIFIER: "false"
+    # npm 12 prints "npm notice run ..." banners at the default level; warnings and errors still show.
+    NPM_CONFIG_LOGLEVEL: warn
+    TEST_DATABASE_URL: postgresql://coffee:coffee@postgres:5432/coffee_test
+    ALLOW_TEST_DATABASE_RESET: "true"
+    # Local development values only. Never reuse these outside Compose.
+    BETTER_AUTH_SECRET: local-development-only-secret-do-not-deploy
+    BETTER_AUTH_URL: http://localhost:3001
+    BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:3001,http://127.0.0.1:3001,http://web:3000
+    # Local development only. The e2e account is created with npm run user:create.
+    E2E_EMAIL: e2e@example.test
+    E2E_PASSWORD: local-development-only-password
+  volumes:
+    - .:/app
+    - dependencies:/app/node_modules
+    - next-cache:/app/.next
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: coffee
+      POSTGRES_PASSWORD: coffee
+      POSTGRES_DB: coffee
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./dev/init-databases.sql:/docker-entrypoint-initdb.d/01-test.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coffee -d coffee"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    command: ["npm", "run", "db:migrate"]
+  app:
+    <<: *app
+    networks:
+      default:
+        aliases: [web]
+    ports:
+      - "127.0.0.1:3001:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      start_period: 20s
+      retries: 30
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  tools:
+    <<: *app
+    profiles: [tools]
+    volumes:
+      - .:/app
+      - dependencies:/app/node_modules
+      - tools-next-cache:/app/.next
+    command: ["npm", "run", "verify"]
+  # e2e runs against its own app and database (coffee_e2e), never the dev ones.
+  e2e-prepare:
+    <<: *app
+    profiles: [test]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://coffee:coffee@postgres:5432/coffee_e2e
+      E2E_DATABASE_URL: postgresql://coffee:coffee@postgres:5432/coffee_e2e
+    command:
+      - sh
+      - -c
+      - npx tsx scripts/e2e-reset.ts && npm run db:migrate && npm run user:create -- "$$E2E_EMAIL" "$$E2E_PASSWORD"
+  # Drops coffee_e2e after a run (used by scripts/e2e.sh).
+  e2e-clean:
+    <<: *app
+    profiles: [test]
+    environment:
+      <<: *app-env
+      E2E_DATABASE_URL: postgresql://coffee:coffee@postgres:5432/coffee_e2e
+    command: ["npx", "tsx", "scripts/e2e-reset.ts", "--drop"]
+  web-e2e:
+    <<: *app
+    profiles: [test]
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql://coffee:coffee@postgres:5432/coffee_e2e
+      BETTER_AUTH_URL: http://web-e2e:3000
+      BETTER_AUTH_TRUSTED_ORIGINS: http://web-e2e:3000
+    volumes:
+      - .:/app
+      - dependencies:/app/node_modules
+      - e2e-next-cache:/app/.next
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      start_period: 20s
+      retries: 30
+    depends_on:
+      e2e-prepare:
+        condition: service_completed_successfully
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.64.1-noble
+    working_dir: /app
+    profiles: [test]
+    init: true
+    ipc: host
+    environment:
+      PLAYWRIGHT_BASE_URL: http://web-e2e:3000
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+      E2E_EMAIL: e2e@example.test
+      E2E_PASSWORD: local-development-only-password
+    volumes:
+      - .:/app
+      - browser-dependencies:/app/node_modules
+    depends_on:
+      web-e2e:
+        condition: service_healthy
+    command: ["sh", "-c", "npm ci && npx playwright test"]
+volumes:
+  dependencies:
+  browser-dependencies:
+  next-cache:
+  tools-next-cache:
+  e2e-next-cache:
+  postgres-data:

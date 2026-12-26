@@ -1,0 +1,205 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: var(--text-control);
+  font-weight: 600;
+  line-height: 1.25;
+  transition:
+    background 140ms,
+    border-color 140ms;
+  text-decoration: none;
+}
+.button--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.button--primary:hover {
+  background: var(--primary-hover);
+}
+.button--secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.button--secondary:hover {
+  background: var(--background);
+  border-color: var(--border-strong);
+}
+.button--ghost {
+  background: transparent;
+  color: var(--muted);
+}
+.button--ghost:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.button--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.button--danger:hover {
+  background: var(--danger-soft-hover);
+}
+.button--large {
+  min-height: 60px;
+  padding: 16px 32px;
+  border-radius: 14px;
+  gap: 12px;
+  font-size: 1.05rem;
+}
+@media (max-width: 479px) {
+  .button--large {
+    width: 100%;
+  }
+}
+.button:disabled {
+  cursor: not-allowed;
+  background: var(--disabled);
+  color: var(--disabled-text);
+  border-color: transparent;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.page {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 16px 16px 48px;
+  min-width: 0;
+}
+.page > * {
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .page {
+    padding: 40px 24px 64px;
+  }
+}
+.page--narrow {
+  max-width: 480px;
+}
+.page--default {
+  max-width: 720px;
+}
+.page--wide {
+  max-width: 1000px;
+}
+.page-stack {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.page-stack > * {
+  min-width: 0;
+}
+.field[hidden] {
+  display: none;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-small);
+  font-weight: 550;
+}
+.field-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: var(--text-body);
+}
+.field-control::placeholder {
+  color: var(--disabled-text);
+}
+.field-control:disabled {
+  background: var(--background);
+  cursor: not-allowed;
+}
+.field-control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field-hint {
+  font-size: var(--text-small);
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.field-error {
+  color: var(--danger);
+}
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-small);
+  cursor: pointer;
+  min-height: 44px;
+}
+.check-label input {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+.empty-state {
+  text-align: center;
+  padding: 35px 24px;
+}
+.empty-state h3 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+}
+.empty-state p {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.dialog {
+  background: var(--surface);
+  width: min(440px, calc(100% - 32px));
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  box-shadow: 0 24px 80px var(--shadow);
+}
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(3px);
+}
+.dialog h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+}
+.dialog p {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,2 @@
+CREATE DATABASE coffee_test;
+CREATE DATABASE coffee_e2e;
