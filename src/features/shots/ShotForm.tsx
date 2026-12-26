@@ -3,21 +3,20 @@
 import { startTransition, useActionState, useState } from "react";
 import { Button } from "@/components/ui";
 import { saveShot } from "./actions";
-import { BASKET_LABEL, TASTE_LABEL } from "./format";
+import { TASTE_LABEL } from "./format";
 import type { Prefill } from "./prefill";
 import type { Shot } from "./queries";
 import { Stepper } from "./Stepper";
-import { BASKETS, MAX_COMMENT, TASTES, type ShotValues } from "./validation";
+import { MAX_COMMENT, TASTES, type ShotValues } from "./validation";
 import "./shots.css";
 
 const text = (value: number | null) => (value === null ? "" : String(value));
 
-// New shot (with `defaults` per basket) or edit of `shot`.
+// New shot (with `defaults`) or edit of `shot`.
 export function ShotForm({ coffeeId, shot, defaults }: { coffeeId: string; shot?: Shot; defaults?: Prefill }) {
   const [state, action, pending] = useActionState(saveShot, null);
-  // Null clicks and dose mean "not touched": they follow the prefill of the chosen basket.
+  // Null clicks and dose mean "not touched": they follow the prefill.
   const [values, setValues] = useState<Omit<ShotValues, "clicks" | "dose"> & { clicks: string | null; dose: string | null }>({
-    basket: shot?.basket ?? "double",
     clicks: shot ? String(shot.clicks) : null,
     nextClicks: text(shot?.nextClicks ?? null),
     duration: text(shot?.duration ?? null),
@@ -28,8 +27,8 @@ export function ShotForm({ coffeeId, shot, defaults }: { coffeeId: string; shot?
     yield: text(shot?.yield ?? null),
   });
   const set = (change: Partial<typeof values>) => setValues((old) => ({ ...old, ...change }));
-  const clicks = values.clicks ?? defaults?.[values.basket].clicks ?? "";
-  const dose = values.dose ?? defaults?.[values.basket].dose ?? "";
+  const clicks = values.clicks ?? defaults?.clicks ?? "";
+  const dose = values.dose ?? defaults?.dose ?? "";
   const errors = state?.errors ?? {};
   // The optional fields are folded away on a new shot, so that Save fits on a phone screen.
   const [moreOpen, setMoreOpen] = useState(Boolean(shot));
@@ -74,16 +73,6 @@ export function ShotForm({ coffeeId, shot, defaults }: { coffeeId: string; shot?
     >
       <input type="hidden" name="coffeeId" value={coffeeId} />
       {shot ? <input type="hidden" name="id" value={shot.id} /> : null}
-
-      <fieldset className="segmented">
-        <legend className="sr-only">Basket</legend>
-        {BASKETS.map((basket) => (
-          <label key={basket}>
-            <input type="radio" name="basket" value={basket} checked={values.basket === basket} onChange={() => set({ basket })} />
-            {BASKET_LABEL[basket]}
-          </label>
-        ))}
-      </fieldset>
 
       <Stepper id="clicks" label="Grinder clicks" value={clicks} onChange={(value) => set({ clicks: value })} error={errors.clicks} />
 

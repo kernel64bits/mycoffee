@@ -1,35 +1,31 @@
 import Link from "next/link";
 import { Card, Icon } from "@/components/ui";
 import { markBest } from "./actions";
-import { BASKET_LABEL, formatDay, shotDetails } from "./format";
+import { formatDay, shotDetails } from "./format";
 import { nextStep } from "./hint";
 import type { Shot } from "./queries";
 import { SwipeRow } from "./SwipeRow";
-import { BASKETS } from "./validation";
 import "./shots.css";
 
-// Per basket used: the best setting, and what to do next.
-export function BestSettings({ shots }: { shots: Shot[] }) {
-  return BASKETS.map((basket) => {
-    const mine = shots.filter((shot) => shot.basket === basket);
-    if (!mine.length) return null;
-    const best = mine.find((shot) => shot.isBest);
-    const next = nextStep(mine);
-    return (
-      <Card key={basket} className="best-card" role="group" aria-label={`${BASKET_LABEL[basket]} setting`}>
-        <h2>{BASKET_LABEL[basket]}</h2>
-        {best ? (
-          <>
-            <p className="best-clicks">{best.clicks} clicks</p>
-            <p className="coffee-meta">{shotDetails(best)}</p>
-          </>
-        ) : (
-          <p className="coffee-meta">No best shot yet.</p>
-        )}
-        {next === null ? null : <p className="best-next">{next}</p>}
-      </Card>
-    );
-  });
+// The best setting, and what to do next.
+export function BestSetting({ shots }: { shots: Shot[] }) {
+  if (!shots.length) return null;
+  const best = shots.find((shot) => shot.isBest);
+  const next = nextStep(shots);
+  return (
+    <Card className="best-card" role="group" aria-label="Best setting">
+      <h2>Best setting</h2>
+      {best ? (
+        <>
+          <p className="best-clicks">{best.clicks} clicks</p>
+          <p className="coffee-meta">{shotDetails(best)}</p>
+        </>
+      ) : (
+        <p className="coffee-meta">No best shot yet.</p>
+      )}
+      {next === null ? null : <p className="best-next">{next}</p>}
+    </Card>
+  );
 }
 
 export function ShotHistory({ shots }: { shots: Shot[] }) {
@@ -50,7 +46,7 @@ export function ShotHistory({ shots }: { shots: Shot[] }) {
               <span className="shot-clicks">{shot.clicks} clicks</span>
               <span>{shotDetails(shot)}</span>
               <span className="coffee-meta">
-                {BASKET_LABEL[shot.basket]} · {formatDay(shot.createdAt)}
+                {formatDay(shot.createdAt)}
                 {shot.inconclusive ? " · Inconclusive" : ""}
                 {shot.nextClicks === null ? "" : ` · try ${shot.nextClicks} next`}
               </span>

@@ -13,7 +13,7 @@ Single user, iPhone first, about 15 coffees and at most 10 shots each.
 ### Coffees
 
 - Fields: brand, name (both required), country, notes, photo of the bag (optional).
-- List (home page): thumbnail, brand, name, country and the **best setting** of the double in large text ("108 clicks"), the single's in small text if there is one, or "not dialed in". A search box is not needed at this size.
+- List (home page): thumbnail, brand, name, country and the **best setting** in large text ("108 clicks"), or "not dialed in". A search box is not needed at this size.
 - Sorted by the date of the last shot, most recent first. A coffee without shots sorts by the date it was added.
 - Create, edit, delete. Deleting a coffee deletes its photo and shots, after a confirmation.
 
@@ -21,13 +21,12 @@ Single user, iPhone first, about 15 coffees and at most 10 shots each.
 
 | Field | Required | Notes |
 |---|---|---|
-| Basket | yes | `double` (default) or `single` |
 | Grinder clicks | yes | Integer, +/- stepper. Prefilled from "try next", else the previous shot, else 108. 100 clicks = one rotation, lower = finer, espresso is usually 100 to 115 (no hard limit) |
 | Extraction time (s) | yes, unless inconclusive | Typed. Accepts `,` and `.` |
 | Taste | no | `sour`, `balanced`, `bitter` |
 | Inconclusive | no | Channeling or other failed shot |
 | Comment | no | Free text, e.g. "channeling" |
-| Dose in (g) | no | Prefilled: 18 for a double, 9 for a single, else the previous shot of that basket |
+| Dose in (g) | no | Prefilled: 18, else the previous shot |
 | Yield out (g) | no | Weighed espresso |
 | Try next (clicks) | no | What I want to test next time |
 | Date | automatic | |
@@ -37,13 +36,13 @@ Single user, iPhone first, about 15 coffees and at most 10 shots each.
 
 ### Best setting
 
-- I pick it: one shot per coffee **and per basket** can be marked **best** with one tap. Marking another moves the mark.
+- I pick it: one shot per coffee can be marked **best** with one tap. Marking another moves the mark.
 - An inconclusive shot cannot be best.
-- The coffee page shows, per basket used: the best setting, and what to test next (the latest shot's "try next" if set, else the hint). The hint is hidden when the latest shot is the best one.
+- The coffee page shows the best setting, and what to test next (the latest shot's "try next" if set, else the hint). The hint is hidden when the latest shot is the best one.
 
 ### Hint for the next shot
 
-A pure function of the conclusive shots of one coffee and one basket. Target window: 20 to 30 s, stored as constants.
+A pure function of the conclusive shots of one coffee. Target window: 20 to 30 s, stored as constants.
 
 **Bracket first:** if some shot was too slow (over 30 s) at fewer clicks than some shot that was too fast (under 20 s), and no shot has been in range, suggest the rounded midpoint of the closest such pair ("Try 108"). Otherwise use the last conclusive shot:
 
@@ -61,7 +60,7 @@ Time wins over taste when the time is out of range. Except for the bracket, the 
 
 ### Not in v1
 
-Multiple grinders or machines, finished-bag archive, roast date, ratings, charts, statistics, sharing, offline mode, several photos per coffee, automatic recognition of the bag.
+Single shots (all shots are doubles for now), multiple grinders or machines, finished-bag archive, roast date, ratings, charts, statistics, sharing, offline mode, several photos per coffee, automatic recognition of the bag.
 
 A time comparison between shots only means something if the dose is about the same. Keep it constant, or record it in the optional field.
 
@@ -138,7 +137,6 @@ CREATE TABLE coffee_photo (
 CREATE TABLE shot (
   id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   coffee_id    uuid NOT NULL REFERENCES coffee(id) ON DELETE CASCADE,
-  basket       text NOT NULL DEFAULT 'double' CHECK (basket IN ('single', 'double')),
   clicks       integer NOT NULL CHECK (clicks >= 0),
   next_clicks  integer CHECK (next_clicks >= 0),
   duration_s   numeric(4,1) CHECK (duration_s > 0),
@@ -153,7 +151,7 @@ CREATE TABLE shot (
   CHECK (NOT (is_best AND inconclusive))
 );
 CREATE INDEX shot_coffee_idx ON shot (coffee_id, created_at DESC);
-CREATE UNIQUE INDEX shot_one_best_idx ON shot (coffee_id, basket) WHERE is_best;
+CREATE UNIQUE INDEX shot_one_best_idx ON shot (coffee_id) WHERE is_best;
 ```
 
 Marking a best shot clears the old mark and sets the new one in one transaction. Marking a shot inconclusive also clears its mark.
@@ -191,14 +189,14 @@ Each step ends with `docker compose run --rm tools npm run verify` passing and o
 | 1 | **Skeleton**: copy, strip, rename (section 6), `git init` | Sign-in works locally on the new ports and database; no "reps" left outside docs |
 | 2 | **Coffees**: migration, list, create, edit, delete | A coffee survives a restart; required fields are checked |
 | 3 | **Photos**: resize, upload, serve, replace, remove | Works from the iPhone camera and library; photo URL fails when signed out |
-| 4 | **Shots**: add, history, edit, delete, mark best | Best setting appears on the list; only one best per coffee and basket |
+| 4 | **Shots**: add, history, edit, delete, mark best | Best setting appears on the list; only one best per coffee |
 | 5 | **Dial-in help**: hint | Unit tests cover the bracket, every row of the hint table and the 20 s / 30 s limits |
 | 6 | **Ship**: icons, PWA manifest, Vercel and Neon, account creation | Added to the iPhone home screen and used for a real shot |
 
 Tests, kept lean:
 
 - Unit: hint, validation (decimal comma, inconclusive without time).
-- Integration: one best per coffee and basket, cascade delete.
+- Integration: one best per coffee, cascade delete.
 - End to end: sign in, add a coffee with a photo, add two shots, mark one best, see it on the list.
 
 Deployment can be moved right after step 1 to test on the phone early.

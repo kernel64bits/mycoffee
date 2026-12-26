@@ -1,8 +1,6 @@
 import { z } from "zod";
 
-export const BASKETS = ["double", "single"] as const;
 export const TASTES = ["sour", "balanced", "bitter"] as const;
-export type Basket = (typeof BASKETS)[number];
 export type Taste = (typeof TASTES)[number];
 
 export const MAX_COMMENT = 500;
@@ -10,7 +8,6 @@ export const MAX_COMMENT = 500;
 const MAX_CLICKS = 100_000;
 
 export type ShotData = {
-  basket: Basket;
   clicks: number;
   nextClicks: number | null;
   duration: number | null;
@@ -23,7 +20,6 @@ export type ShotData = {
 
 // The fields as typed, to fill the form again after an error.
 export type ShotValues = {
-  basket: Basket;
   clicks: string;
   nextClicks: string;
   duration: string;
@@ -42,7 +38,6 @@ const clicksText = /^\d+$/;
 export function parseShot(form: FormData): { values: ShotValues; errors: ShotErrors; data: ShotData | null } {
   const text = (name: string) => String(form.get(name) ?? "").replace(/\r\n/g, "\n").trim();
   const values: ShotValues = {
-    basket: z.enum(BASKETS).catch("double").parse(text("basket")),
     clicks: text("clicks"),
     nextClicks: text("nextClicks"),
     duration: text("duration"),
@@ -77,7 +72,6 @@ export function parseShot(form: FormData): { values: ShotValues; errors: ShotErr
   };
 
   const data = {
-    basket: values.basket,
     clicks: clicks("clicks"),
     nextClicks: clicks("nextClicks"),
     duration: decimal("duration", 999.9),

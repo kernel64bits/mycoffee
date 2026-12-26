@@ -4,7 +4,7 @@ import { PhotoImage } from "@/features/coffees/PhotoImage";
 import { getCoffee } from "@/features/coffees/queries";
 import { TopBar } from "@/features/shell/TopBar";
 import { listShots } from "@/features/shots/queries";
-import { BestSettings, ShotHistory } from "@/features/shots/ShotHistory";
+import { BestSetting, ShotHistory } from "@/features/shots/ShotHistory";
 import { getPool } from "@/server/db/client";
 
 export default async function CoffeePage({ params }: { params: Promise<{ id: string }> }) {
@@ -35,7 +35,7 @@ export default async function CoffeePage({ params }: { params: Promise<{ id: str
             <h1>{coffee.name}</h1>
             {coffee.country ? <p className="coffee-meta">{coffee.country}</p> : null}
           </div>
-          <BestSettings shots={shots} />
+          <BestSetting shots={shots} />
           <LinkButton href={`/coffees/${coffee.id}/shots/new`} size="large">
             <Icon name="plus" />
             New shot

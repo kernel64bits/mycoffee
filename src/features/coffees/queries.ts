@@ -14,16 +14,15 @@ const SELECT = `SELECT ${COLUMNS} ${FROM}`;
 
 export const isCoffeeId = isUuid;
 
-// The clicks of the best shot of each basket, or null.
-export type CoffeeListItem = Coffee & { bestDouble: number | null; bestSingle: number | null };
+// The clicks of the best shot, or null.
+export type CoffeeListItem = Coffee & { bestClicks: number | null };
 
 // Most recently used first: by latest shot, or by creation for a coffee without shots.
 export async function listCoffees() {
   const result = await getPool().query<CoffeeListItem>(
-    `SELECT ${COLUMNS}, d.clicks AS "bestDouble", s.clicks AS "bestSingle"
+    `SELECT ${COLUMNS}, b.clicks AS "bestClicks"
      ${FROM}
-     LEFT JOIN shot d ON d.coffee_id = c.id AND d.basket = 'double' AND d.is_best
-     LEFT JOIN shot s ON s.coffee_id = c.id AND s.basket = 'single' AND s.is_best
+     LEFT JOIN shot b ON b.coffee_id = c.id AND b.is_best
      ORDER BY coalesce((SELECT max(created_at) FROM shot WHERE coffee_id = c.id), c.created_at) DESC, c.id`,
   );
   return result.rows;

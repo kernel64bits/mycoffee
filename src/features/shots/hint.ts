@@ -32,7 +32,7 @@ function bracket(shots: Timed[]) {
   return pair;
 }
 
-// What to do next, from the shots of one coffee and one basket, newest first. Null without a conclusive shot.
+// What to do next, from the shots of one coffee, newest first. Null without a conclusive shot.
 export function hint(shots: HintShot[]): string | null {
   const timed = shots.filter(isTimed);
   const last = timed[0];
@@ -55,7 +55,7 @@ export function hint(shots: HintShot[]): string | null {
   return "Good: mark it as best if you like it";
 }
 
-// The line shown for a basket: what the latest shot said to try, else the hint unless that shot is the best.
+// The line shown for a coffee: what the latest shot said to try, else the hint unless that shot is the best.
 export function nextStep(shots: HintShot[]): string | null {
   const latest = shots[0];
   if (!latest) return null;

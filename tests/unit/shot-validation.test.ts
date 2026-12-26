@@ -4,7 +4,7 @@ import { parseShot } from "../../src/features/shots/validation";
 
 const parse = (fields: Record<string, string>) => {
   const data = new FormData();
-  for (const [name, value] of Object.entries({ basket: "double", clicks: "108", duration: "25", ...fields })) data.set(name, value);
+  for (const [name, value] of Object.entries({ clicks: "108", duration: "25", ...fields })) data.set(name, value);
   return parseShot(data);
 };
 
@@ -26,14 +26,12 @@ describe("parseShot", () => {
 });
 
 describe("prefill", () => {
-  const shot = { basket: "double" as const, clicks: 110, nextClicks: null, dose: null };
+  const shot = { clicks: 110, nextClicks: null, dose: null };
   it("starts at 108 clicks with the usual dose", () => {
-    expect(prefill([])).toEqual({ double: { clicks: "108", dose: "18" }, single: { clicks: "108", dose: "9" } });
+    expect(prefill([])).toEqual({ clicks: "108", dose: "18" });
   });
-  it("follows the latest shot of the basket: try next, else its clicks", () => {
-    const shots = [{ ...shot, nextClicks: 106, dose: 17.5 }, { ...shot, basket: "single" as const, clicks: 102, dose: 9.5 }];
-    expect(prefill(shots)).toEqual({ double: { clicks: "106", dose: "17.5" }, single: { clicks: "102", dose: "9.5" } });
-    // An older "try next" was for an earlier shot.
-    expect(prefill([shot, { ...shot, nextClicks: 100 }]).double.clicks).toBe("110");
+  it("follows the latest shot: try next, else its clicks", () => {
+    expect(prefill([{ ...shot, nextClicks: 106, dose: 17.5 }, shot])).toEqual({ clicks: "106", dose: "17.5" });
+    expect(prefill([shot, { ...shot, nextClicks: 100 }]).clicks).toBe("110");
   });
 });

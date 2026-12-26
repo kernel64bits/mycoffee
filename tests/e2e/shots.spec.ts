@@ -21,9 +21,6 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   const clicks = page.getByLabel("Grinder clicks", { exact: true });
   await expect(clicks).toHaveValue("108");
   await expect(page.getByLabel("Dose in (g)")).toHaveValue("18");
-  await page.getByText("Single", { exact: true }).click();
-  await expect(page.getByLabel("Dose in (g)")).toHaveValue("9");
-  await page.getByText("Double", { exact: true }).click();
   await page.getByText("Sour", { exact: true }).click();
   await page.getByRole("button", { name: "Save shot" }).click();
   await expect(page.getByText("Time is required")).toBeVisible();
@@ -33,7 +30,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await page.getByRole("button", { name: "Try next (clicks): one less" }).click();
   await expect(page.getByLabel("Try next (clicks)", { exact: true })).toHaveValue("107");
   await page.getByRole("button", { name: "Save shot" }).click();
-  await expect(page.getByRole("group", { name: "Double setting" })).toContainText("Try next: 107 clicks");
+  await expect(page.getByRole("group", { name: "Best setting" })).toContainText("Try next: 107 clicks");
 
   // Second shot starts from "try next".
   await page.getByRole("link", { name: "New shot" }).click();
@@ -41,7 +38,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await page.getByRole("button", { name: "Grinder clicks: one less" }).click();
   await page.getByLabel("Time (s)").fill("27");
   await page.getByRole("button", { name: "Save shot" }).click();
-  const setting = page.getByRole("group", { name: "Double setting" });
+  const setting = page.getByRole("group", { name: "Best setting" });
   await expect(setting).toContainText("Good: mark it as best if you like it");
 
   const rows = page.getByRole("listitem");
@@ -56,7 +53,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await best(0).click();
   await expect(best(0)).toHaveAttribute("aria-pressed", "true");
   await expect(best(1)).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("group", { name: "Double setting" })).toContainText("106 clicks");
+  await expect(page.getByRole("group", { name: "Best setting" })).toContainText("106 clicks");
   // The latest shot is the best one: no hint.
   await expect(setting).not.toContainText("Good:");
 
@@ -71,7 +68,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await page.getByRole("button", { name: "Save shot" }).click();
   await expect(rows.first()).toContainText("Inconclusive");
   await expect(best(0)).toHaveCount(0);
-  await expect(page.getByRole("group", { name: "Double setting" })).toContainText("No best shot yet.");
+  await expect(page.getByRole("group", { name: "Best setting" })).toContainText("No best shot yet.");
 
   // Swipe left, then delete.
   const box = (await rows.last().boundingBox())!;

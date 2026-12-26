@@ -1,6 +1,5 @@
-import type { Basket, Taste } from "./validation";
+import type { Taste } from "./validation";
 
-export const BASKET_LABEL: Record<Basket, string> = { double: "Double", single: "Single" };
 export const TASTE_LABEL: Record<Taste, string> = { sour: "Sour", balanced: "Balanced", bitter: "Bitter" };
 
 // The server may run in UTC: name the time zone, so that an evening shot keeps its day.
