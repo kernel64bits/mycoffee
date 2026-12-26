@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Card, LinkButton, Page } from "@/components/ui";
+import { PhotoImage } from "@/features/coffees/PhotoImage";
 import { getCoffee } from "@/features/coffees/queries";
 import { TopBar } from "@/features/shell/TopBar";
 
@@ -18,6 +19,13 @@ export default async function CoffeePage({ params }: { params: Promise<{ id: str
       />
       <main>
         <Page width="narrow">
+          {coffee.photoVersion ? (
+            <PhotoImage
+              coffee={{ id: coffee.id, photoVersion: coffee.photoVersion }}
+              alt={`Bag of ${coffee.name}`}
+              className="coffee-photo"
+            />
+          ) : null}
           <div className="coffee-title">
             <p className="coffee-meta">{coffee.brand}</p>
             <h1>{coffee.name}</h1>

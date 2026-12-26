@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card, Icon, LinkButton, Page } from "@/components/ui";
+import { PhotoImage } from "@/features/coffees/PhotoImage";
 import { listCoffees } from "@/features/coffees/queries";
 import { SignOut } from "@/features/shell/SignOut";
 import { TopBar } from "@/features/shell/TopBar";
@@ -25,7 +26,17 @@ export default async function HomePage() {
               {coffees.map((coffee) => (
                 <li key={coffee.id}>
                   <Link href={`/coffees/${coffee.id}`} className="card coffee-row">
-                    <span>
+                    {coffee.photoVersion ? (
+                      <PhotoImage
+                        coffee={{ id: coffee.id, photoVersion: coffee.photoVersion }}
+                        size="thumb"
+                        alt=""
+                        className="coffee-thumb"
+                      />
+                    ) : (
+                      <span className="coffee-thumb" aria-hidden="true" />
+                    )}
+                    <span className="coffee-info">
                       <span className="coffee-meta">{coffee.brand}</span>
                       <span className="coffee-name">{coffee.name}</span>
                       {coffee.country ? <span className="coffee-meta">{coffee.country}</span> : null}
