@@ -62,6 +62,8 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
 
   // An inconclusive shot cannot be best; editing the best one that way clears the mark.
   await page.getByRole("link", { name }).click();
+  // The list rows are list items too: wait for the coffee page before picking a shot row.
+  await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
   await rows.first().getByRole("link").click();
   await page.getByText("Inconclusive (channeling…)").click();
   await page.getByLabel("Comment").fill("channeling");
