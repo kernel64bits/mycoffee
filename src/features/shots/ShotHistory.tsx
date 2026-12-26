@@ -2,18 +2,19 @@ import Link from "next/link";
 import { Card, Icon } from "@/components/ui";
 import { markBest } from "./actions";
 import { BASKET_LABEL, formatDay, shotDetails } from "./format";
+import { nextStep } from "./hint";
 import type { Shot } from "./queries";
 import { SwipeRow } from "./SwipeRow";
 import { BASKETS } from "./validation";
 import "./shots.css";
 
-// Per basket used: the best setting, and what the latest shot said to try next.
+// Per basket used: the best setting, and what to do next.
 export function BestSettings({ shots }: { shots: Shot[] }) {
   return BASKETS.map((basket) => {
     const mine = shots.filter((shot) => shot.basket === basket);
     if (!mine.length) return null;
     const best = mine.find((shot) => shot.isBest);
-    const next = mine[0].nextClicks;
+    const next = nextStep(mine);
     return (
       <Card key={basket} className="best-card" role="group" aria-label={`${BASKET_LABEL[basket]} setting`}>
         <h2>{BASKET_LABEL[basket]}</h2>
@@ -25,7 +26,7 @@ export function BestSettings({ shots }: { shots: Shot[] }) {
         ) : (
           <p className="coffee-meta">No best shot yet.</p>
         )}
-        {next === null ? null : <p className="best-next">Try next: {next} clicks</p>}
+        {next === null ? null : <p className="best-next">{next}</p>}
       </Card>
     );
   });

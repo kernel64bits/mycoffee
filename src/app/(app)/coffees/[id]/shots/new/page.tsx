@@ -15,7 +15,7 @@ export default async function NewShotPage({ params }: { params: Promise<{ id: st
     <>
       <TopBar back={`/coffees/${coffee.id}`} />
       <main>
-        <Page width="narrow">
+        <Page width="narrow" className="shot-page">
           <h1>New shot</h1>
           <ShotForm coffeeId={coffee.id} defaults={prefill(shots)} />
         </Page>

@@ -15,7 +15,7 @@ export default async function EditShotPage({ params }: { params: Promise<{ id: s
     <>
       <TopBar back={`/coffees/${shot.coffeeId}`} />
       <main>
-        <Page width="narrow">
+        <Page width="narrow" className="shot-page">
           <h1>Edit shot</h1>
           <ShotForm coffeeId={shot.coffeeId} shot={shot} />
           <form action={deleteShot} className="page-stack">

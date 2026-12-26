@@ -55,6 +55,8 @@ A pure function of the conclusive shots of one coffee and one basket. Target win
 | In range, bitter | Try slightly coarser |
 | In range, balanced or no taste | Good: mark it as best if you like it |
 
+If the two clicks of the bracket are adjacent, there is nothing between them to try: the hint says so and points to dose and puck prep.
+
 Time wins over taste when the time is out of range. Except for the bracket, the hint gives a direction, not a number of clicks.
 
 ### Timer

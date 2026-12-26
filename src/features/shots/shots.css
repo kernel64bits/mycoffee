@@ -1,6 +1,18 @@
+/* Compact, so that everything up to Save is on the first screen of a phone. */
+.shot-page {
+  gap: 12px;
+  padding-top: 12px;
+}
+.shot-page h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
 .shot-form {
   display: grid;
-  gap: 18px;
+  gap: 12px;
+}
+.shot-form .field {
+  gap: 6px;
 }
 .shot-form .field p,
 .shot-submit p {
@@ -96,20 +108,55 @@
 .field-control.shot-time {
   min-height: 60px;
 }
+/* Used standing at the machine: the button takes most of the row. */
+.timer {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 8px;
+}
+.timer .shot-time {
+  font-variant-numeric: tabular-nums;
+}
+.timer-button {
+  min-height: 80px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.timer-button--running {
+  background: var(--danger);
+}
+.shot-more summary {
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.shot-more-fields {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
 .shot-weights {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   align-items: start;
 }
-/* Save stays within reach of the thumb. */
+/* Not sticky: a fixed bar would cover the fields under it. */
 .shot-submit {
-  position: sticky;
-  bottom: 0;
   display: grid;
   gap: 8px;
-  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
-  background: var(--background);
 }
 
 .best-card {

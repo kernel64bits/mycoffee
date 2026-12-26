@@ -29,6 +29,7 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await expect(page.getByText("Time is required")).toBeVisible();
   await expect(page.getByRole("radio", { name: "Sour" })).toBeChecked();
   await page.getByLabel("Time (s)").fill("18,5");
+  await page.getByText("yield, try next, comment").click();
   await page.getByRole("button", { name: "Try next (clicks): one less" }).click();
   await expect(page.getByLabel("Try next (clicks)", { exact: true })).toHaveValue("107");
   await page.getByRole("button", { name: "Save shot" }).click();
@@ -38,8 +39,18 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await page.getByRole("link", { name: "New shot" }).click();
   await expect(clicks).toHaveValue("107");
   await page.getByRole("button", { name: "Grinder clicks: one less" }).click();
-  await page.getByLabel("Time (s)").fill("27");
+  // The timer follows the clock, even when ticks are missed (locked screen).
+  await page.clock.install();
+  const time = page.getByLabel("Time (s)");
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("button", { name: "Save shot" })).toBeDisabled();
+  await page.clock.fastForward(27_000);
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(time).toHaveValue(/^2[789]\.\d$/);
+  await time.fill("27");
   await page.getByRole("button", { name: "Save shot" }).click();
+  const setting = page.getByRole("group", { name: "Double setting" });
+  await expect(setting).toContainText("Good: mark it as best if you like it");
 
   const rows = page.getByRole("listitem");
   await expect(rows).toHaveCount(2);
@@ -54,6 +65,8 @@ test("add two shots, mark the best one, and see it on the list", async ({ page }
   await expect(best(0)).toHaveAttribute("aria-pressed", "true");
   await expect(best(1)).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByRole("group", { name: "Double setting" })).toContainText("106 clicks");
+  // The latest shot is the best one: no hint.
+  await expect(setting).not.toContainText("Good:");
 
   await page.getByRole("link", { name: "Back" }).click();
   await expect(page.getByRole("link", { name })).toContainText("106 clicks");
