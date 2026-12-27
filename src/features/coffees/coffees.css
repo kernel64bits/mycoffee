@@ -37,6 +37,7 @@
 }
 .coffee-setting-main {
   color: var(--text);
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -80,6 +81,7 @@
   display: grid;
   place-items: center;
   color: var(--primary);
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
 }

@@ -1,6 +1,6 @@
 /* All colors of the app are defined here, and only here. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --background: #f7f4ef;
   --surface: #fffdfb;
   --text: #2b231e;
@@ -29,14 +29,50 @@
   --danger-soft: #fcedea;
   --danger-soft-hover: #f8ded9;
   --disabled: #ede8e2;
-  --disabled-text: #7d736b;
+  --disabled-text: #6d645d;
   --backdrop: #2b231e66;
   --shadow: #2b231e26;
   --radius: 16px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Headings and click numbers. --font-display-face is set by next/font in layout.tsx. */
+  --font-display: var(--font-display-face), Georgia, serif;
   --text-body: 1rem;
   --text-control: 0.9375rem;
   --text-small: 0.875rem;
+}
+/* The logo colors stay the same, so that the mark matches the app icon. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #17120f;
+    --surface: #221b17;
+    --text: #f3ebe3;
+    --muted: #b5a79b;
+    --border: #3a302a;
+    --border-strong: #5c4d43;
+    --primary: #dca87c;
+    --primary-hover: #e9bd96;
+    --primary-soft: #3a2a1f;
+    --on-primary: #24160c;
+    --selection: #5c4030;
+    /* A deep brown card: the light --primary would glare on a dark page. */
+    --best-background: #7a4a2b;
+    --on-best: #fffdfb;
+    --on-best-muted: #f2e7dc;
+    --on-best-line: #ffffff40;
+    --taste-sour: #f0d478;
+    --taste-sour-soft: #3d3310;
+    --taste-balanced: #a5d6a7;
+    --taste-balanced-soft: #1e3524;
+    --taste-bitter: #eab0d4;
+    --taste-bitter-soft: #3f2236;
+    --danger: #ff9d91;
+    --danger-soft: #3d1f1b;
+    --danger-soft-hover: #4d2621;
+    --disabled: #2e2723;
+    --disabled-text: #a39589;
+    --backdrop: #00000099;
+    --shadow: #00000080;
+  }
 }
 * {
   box-sizing: border-box;
@@ -84,6 +120,7 @@ p {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   text-wrap: balance;
 }
 p {

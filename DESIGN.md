@@ -1,6 +1,6 @@
 # Design pass: implementation plan
 
-Status: agreed, 2026-12-27. Logo A ("dial and bean") chosen; step 1 done.
+Status: agreed, 2026-12-27. Logo A ("dial and bean") chosen; steps 1 to 4 done.
 
 Goal: give the app its own identity and make the list and coffee pages easier to read. No new features, no data model changes, no new runtime dependency.
 
@@ -37,6 +37,12 @@ Each step ends with `docker compose run --rm tools npm run verify` and `sh scrip
 - `themeColor` in `layout.tsx`: one entry per scheme, each matching `--surface`.
 - Check contrast (4.5:1 for text) in both schemes, including chips, the best card and inconclusive rows.
 
+## Decided at step 4
+
+- Display font: **Fraunces** (soft serif with optical sizing), for headings, click numbers, the time field, the app name and the brand initials. Compared with Bricolage Grotesque (tighter, more modern sans) and Nunito (rounded sans). To change it, swap the font in `src/app/layout.tsx`.
+- Dark mode follows the system setting; there is no switch. The logo and app icon keep the same colors, and the best card stays a deep brown with light text.
+- The manifest has one set of colors (no per-scheme variant), so it keeps the light ones; `themeColor` covers both schemes.
+
 ## Open
 
-- Font choice: propose two or three at step 4.
+- To check on the real iPhone: dark mode in the home screen app (status bar, launch screen).

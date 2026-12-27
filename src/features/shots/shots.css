@@ -101,6 +101,7 @@
 .field-control.stepper-input,
 .field-control.shot-time {
   text-align: center;
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
   min-width: 0;
@@ -156,6 +157,7 @@
   font-weight: 650;
 }
 .best-number {
+  font-family: var(--font-display);
   font-size: 4rem;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
@@ -251,6 +253,7 @@
   gap: 4px 8px;
 }
 .shot-clicks {
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
 }
