@@ -1,6 +1,6 @@
 # Coffee dial-in tracker: specs and implementation plan
 
-Status: agreed, 2026-12-26.
+Status: agreed, 2026-12-26. Deployed; the later design pass is in [DESIGN.md](DESIGN.md).
 
 ## 1. Goal
 
@@ -201,6 +201,6 @@ Tests, kept lean:
 
 Deployment can be moved right after step 1 to test on the phone early.
 
-## 8. Later: design
+## 8. Design
 
-The app must look different from the gym app, at least in its colors. v1 gets its own neutral coffee-toned palette, with all colors as CSS variables in one place, so a later design pass stays cheap.
+The app must look different from the gym app. v1 started with its own coffee-toned palette, with all colors as CSS variables in one place. The design pass that followed (logo, icons, list and coffee pages, display font, dark mode) is described in [DESIGN.md](DESIGN.md).

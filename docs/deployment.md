@@ -1,6 +1,10 @@
 # Deployment
 
-Not done yet (step 6 of [SPEC.md](../SPEC.md)). Production will be Vercel (app) and Neon (PostgreSQL), all **new**: GitHub repository, Vercel project, Neon database and auth secret.
+The app is deployed (step 6 of [SPEC.md](../SPEC.md)). Production is Vercel (app) and Neon (PostgreSQL), with its own GitHub repository, Vercel project, Neon database and auth secret, none shared with reps-tracker. The setup steps below are kept for a rebuild.
+
+## Home screen (iPhone)
+
+Open the production address in Safari, tap Share, then **Add to Home Screen**.
 
 ## Setup
 

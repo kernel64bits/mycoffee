@@ -1,8 +1,8 @@
 # Coffee
 
-A single-user espresso dial-in tracker. Next.js, plain `pg`, PostgreSQL, Better Auth (email and password, no public sign-up). Runs locally in Docker; Vercel and Neon later. See [SPEC.md](SPEC.md).
+A single-user espresso dial-in tracker. Next.js, plain `pg`, PostgreSQL, Better Auth (email and password, no public sign-up). Runs locally in Docker; production on Vercel and Neon. See [SPEC.md](SPEC.md).
 
-Status: sign-in, coffees with photos, shots with the best setting, and a hint for the next shot. Not deployed yet.
+Status: sign-in, coffees with photos, shots with the best setting, a hint for the next shot, an app icon and dark mode. Deployed (see [docs/deployment.md](docs/deployment.md)); the design pass is described in [DESIGN.md](DESIGN.md).
 
 ## Run locally
 
